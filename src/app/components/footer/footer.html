@@ -1,0 +1,47 @@
+<footer class="footer">
+
+    <h2>{{ siteInfo.name }}</h2>
+
+    <p>
+        {{ siteInfo.tagline }}
+    </p>
+
+    <p>
+        {{ siteInfo.description }}
+    </p>
+
+    <div class="social">
+
+        <a
+            [href]="siteInfo.social.twitter"
+            target="_blank">
+            Twitter
+        </a>
+
+        <a
+            [href]="siteInfo.social.github"
+            target="_blank">
+            GitHub
+        </a>
+
+        <a
+            [href]="siteInfo.social.linkedin"
+            target="_blank">
+            LinkedIn
+        </a>
+
+        <a
+            [href]="siteInfo.social.youtube"
+            target="_blank">
+            YouTube
+        </a>
+
+    </div>
+
+    <hr>
+
+    <p>
+        © {{ currentYear }} {{ siteInfo.name }}. جميع الحقوق محفوظة.
+    </p>
+
+</footer>

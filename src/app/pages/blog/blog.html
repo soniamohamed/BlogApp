@@ -1,0 +1,282 @@
+<section class="blog-page" dir="rtl">
+
+  <!-- عنوان الصفحة -->
+
+  <div class="blog-header">
+
+    <span class="small-title">
+      مدونة عدسة
+    </span>
+
+    <h1>
+      اكتشفي عالم التصوير الفوتوغرافي
+    </h1>
+
+    <p>
+      مقالات ونصائح تساعدك على تطوير مهاراتك
+      والتقاط صور أكثر احترافية.
+    </p>
+
+  </div>
+
+
+  <!-- البحث -->
+
+  <div class="search-box">
+
+    <input
+      type="search"
+      placeholder="ابحثي عن تدوينة..."
+      [(ngModel)]="searchText"
+      (ngModelChange)="onSearchChange()"
+    >
+
+  </div>
+
+
+  <!-- التصنيفات -->
+
+  <div class="categories">
+
+    <button
+      type="button"
+      [class.active]="selectedCategory === 'الكل'"
+      (click)="selectCategory('الكل')">
+
+      الكل
+
+      <span>
+        {{ posts.length }}
+      </span>
+
+    </button>
+
+
+    @for (category of categories; track category.name) {
+
+      <button
+        type="button"
+        [class.active]="selectedCategory === category.name"
+        (click)="selectCategory(category.name)">
+
+        {{ category.name }}
+
+        <span>
+          {{ category.count }}
+        </span>
+
+      </button>
+
+    }
+
+  </div>
+
+
+  <!-- عدد النتائج وطريقة العرض -->
+
+  <div class="blog-tools">
+
+    <p>
+
+      تم العثور على
+
+      <strong>
+        {{ filteredPosts.length }}
+      </strong>
+
+      تدوينة
+
+    </p>
+
+
+    <div class="view-buttons">
+
+      <button
+        type="button"
+        [class.active]="viewMode === 'grid'"
+        (click)="changeView('grid')">
+
+        Grid
+
+      </button>
+
+
+      <button
+        type="button"
+        [class.active]="viewMode === 'list'"
+        (click)="changeView('list')">
+
+        List
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- عرض التدوينات -->
+
+  <div
+    class="posts-container"
+    [class.grid-view]="viewMode === 'grid'"
+    [class.list-view]="viewMode === 'list'">
+
+
+    @for (post of paginatedPosts; track post.id) {
+
+      <article class="post-card">
+
+
+        <!-- صورة التدوينة -->
+
+        <div class="post-image">
+
+          <img
+            [src]="post.image"
+            [alt]="post.title"
+          >
+
+          <span class="category-label">
+            {{ post.category }}
+          </span>
+
+        </div>
+
+
+        <!-- محتوى الكارت -->
+
+        <div class="post-content">
+
+
+          <!-- التاريخ ووقت القراءة -->
+
+          <div class="post-info">
+
+            <span>
+              {{ post.date }}
+            </span>
+
+            <span>
+              {{ post.readTime }}
+            </span>
+
+          </div>
+
+
+          <!-- عنوان التدوينة -->
+
+          <h2>
+            {{ post.title }}
+          </h2>
+
+
+          <!-- وصف مختصر -->
+
+          <p class="excerpt">
+            {{ post.excerpt }}
+          </p>
+
+
+          <!-- الكاتب -->
+
+          <div class="author">
+
+            <img
+              [src]="post.author.avatar"
+              [alt]="post.author.name"
+            >
+
+            <div>
+
+              <h4>
+                {{ post.author.name }}
+              </h4>
+
+              <span>
+                {{ post.author.role }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- الانتقال للتفاصيل -->
+
+          <a
+            class="read-more"
+            [routerLink]="['/blog', post.id]">
+
+            اقرأ المزيد
+
+          </a>
+
+        </div>
+
+      </article>
+
+    } @empty {
+
+      <div class="no-results">
+
+        <h2>
+          لا توجد نتائج
+        </h2>
+
+        <p>
+          جرّبي البحث بكلمة أخرى أو اختاري تصنيفًا مختلفًا.
+        </p>
+
+      </div>
+
+    }
+
+  </div>
+
+
+  <!-- Pagination -->
+
+  @if (totalPages > 1) {
+
+    <div class="pagination">
+
+
+      <button
+        type="button"
+        (click)="previousPage()"
+        [disabled]="currentPage === 1">
+
+        السابق
+
+      </button>
+
+
+      @for (page of pageNumbers; track page) {
+
+        <button
+          type="button"
+          [class.active]="currentPage === page"
+          (click)="changePage(page)">
+
+          {{ page }}
+
+        </button>
+
+      }
+
+
+      <button
+        type="button"
+        (click)="nextPage()"
+        [disabled]="currentPage === totalPages">
+
+        التالي
+
+      </button>
+
+    </div>
+
+  }
+
+</section>
