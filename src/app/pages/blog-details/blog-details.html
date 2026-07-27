@@ -1,14 +1,60 @@
+@if (selectedPost) {
 
-<section class="py-5">
-  <div class="container">
+  <main class="blog-details-page">
 
-    <h2 class="fw-bold">
-      Blog Details
+    <section class="blog-header">
+
+      <span class="blog-category">
+        {{ selectedPost.category }}
+      </span>
+
+      <h1 class="blog-title">
+        {{ selectedPost.title }}
+      </h1>
+
+  
+
+    </section>
+
+    <section class="blog-content-container">
+
+      <img
+        class="blog-main-image"
+        [src]="selectedPost.image"
+        [alt]="selectedPost.title"
+      >
+
+      <article class="blog-content">
+
+        <p>
+          {{ selectedPost.content }}
+        </p>
+
+      </article>
+
+      <a
+        class="back-button"
+        routerLink="/blog"
+      >
+        العودة إلى المدونة
+      </a>
+
+    </section>
+
+  </main>
+
+} @else {
+
+  <section class="not-found-post">
+
+    <h2>
+      التدوينة غير موجودة
     </h2>
 
-    <p class="text-secondary">
-      The selected blog details will appear here.
-    </p>
+    <a routerLink="/blog">
+      العودة إلى المدونة
+    </a>
 
-  </div>
-</section>
+  </section>
+
+}
